@@ -3,4 +3,4 @@ import expenseRouter from './expense';
 
 export const mainRouter = Router();
 
-mainRouter.use('/expenses', expenseRouter);
+mainRouter.use('/expense', expenseRouter);

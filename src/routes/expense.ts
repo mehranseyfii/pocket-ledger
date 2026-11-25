@@ -6,9 +6,14 @@ import {
   listExpenses,
   updateExpense,
 } from '../controllers/expense';
+import { validateBody } from '../middleware/validate-body';
+import { createExpenseSchema } from '../validation/expense';
+
+// path/api/expense/x
 
 const router = Router();
-router.post('/', createExpense);
+
+router.post('/', validateBody(createExpenseSchema), createExpense);
 router.get('/', listExpenses);
 router.get('/:id', getExpenseById);
 router.patch('/:id', updateExpense);
