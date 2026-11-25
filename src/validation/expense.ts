@@ -9,3 +9,5 @@ export const createExpenseSchema = z.strictObject({
   category: z.enum(ExpenseCategory),
   date: z.iso.date().transform((date) => new Date(`${date}T00:00:00.000Z`)),
 });
+
+export type CreateExpenseInput = z.output<typeof createExpenseSchema>;

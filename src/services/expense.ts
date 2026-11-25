@@ -1,6 +1,9 @@
-import type { Expense } from "../generated/prisma/client";
+import { getPrisma } from "../lib/prisma";
+import type { CreateExpenseInput } from "../validation/expense";
 
-function createExpense() {}
+function createExpenseService(data: CreateExpenseInput) {
+  return getPrisma().expense.create({ data });
+}
 
 function listExpenses() {}
 
@@ -10,4 +13,4 @@ function updateExpense(id: number): void {}
 
 function deleteExpense(id: number): void {}
 
-export { createExpense, listExpenses, getExpenseById, updateExpense, deleteExpense };
+export { createExpenseService, listExpenses, getExpenseById, updateExpense, deleteExpense };

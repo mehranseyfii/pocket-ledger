@@ -1,6 +1,15 @@
 import type { Request, Response } from "express";
+import { createExpenseService } from "../services/expense";
 
-const createExpense = (req: Request, res: Response) => {};
+const createExpense = async (req: Request, res: Response) => {
+  const data = await createExpenseService(req.body);
+  const statusCode = 201;
+  return res.status(statusCode).json({
+    data,
+    message: "success",
+    statusCode,
+  });
+};
 
 const listExpenses = (req: Request, res: Response) => {};
 
