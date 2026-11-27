@@ -1,16 +1,24 @@
 import { getPrisma } from "../lib/prisma";
-import type { CreateExpenseInput } from "../validation/expense";
+import type { CreateExpenseInput, UpdateExpenseInput } from "../validation/expense";
 
 function createExpenseService(data: CreateExpenseInput) {
   return getPrisma().expense.create({ data });
 }
 
-function listExpenses() {}
+function listExpensesService() {
+  return getPrisma().expense.findMany();
+}
 
-function getExpenseById(id: number) {}
+function getExpenseByIdService(id: number) {
+  return getPrisma().expense.findUniqueOrThrow({ where: { id } });
+}
 
-function updateExpense(id: number): void {}
+function updateExpenseService(id: number, data: UpdateExpenseInput) {
+  return getPrisma().expense.update({ where: { id }, data });
+}
 
-function deleteExpense(id: number): void {}
+function deleteExpenseService(id: number) {
+  return getPrisma().expense.delete({ where: { id } });
+}
 
-export { createExpenseService, listExpenses, getExpenseById, updateExpense, deleteExpense };
+export { createExpenseService, listExpensesService, getExpenseByIdService, updateExpenseService, deleteExpenseService };

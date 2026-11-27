@@ -11,3 +11,10 @@ export const createExpenseSchema = z.strictObject({
 });
 
 export type CreateExpenseInput = z.output<typeof createExpenseSchema>;
+
+export const updateExpenseSchema = createExpenseSchema.partial().refine(
+  (data) => Object.values(data).some((value) => value !== undefined),
+  'Provide at least one field to update',
+);
+
+export type UpdateExpenseInput = z.output<typeof updateExpenseSchema>;
