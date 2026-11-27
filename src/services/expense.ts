@@ -1,12 +1,18 @@
 import { getPrisma } from "../lib/prisma";
-import type { CreateExpenseInput, UpdateExpenseInput } from "../validation/expense";
+import type { CreateExpenseInput, ListExpensesQuery, UpdateExpenseInput } from "../validation/expense";
 
 function createExpenseService(data: CreateExpenseInput) {
   return getPrisma().expense.create({ data });
 }
 
-function listExpensesService() {
-  return getPrisma().expense.findMany();
+function listExpensesService({ category, date, from, to }: ListExpensesQuery = {}) {
+  return getPrisma().expense.findMany({
+    where: {
+      category,
+      date: date || from || to ? { equals: date, gte: from, lte: to } : undefined,
+    },
+    orderBy: { date: "asc" },
+  });
 }
 
 function getExpenseByIdService(id: number) {

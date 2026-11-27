@@ -7,6 +7,7 @@ import {
   listExpensesService,
   updateExpenseService,
 } from "../services/expense";
+import { listExpensesQuerySchema } from "../validation/expense";
 
 function parseExpenseId(value: unknown): number {
   if (typeof value !== "string" || !/^\d+$/.test(value)) {
@@ -29,9 +30,14 @@ const createExpense = async (req: Request, res: Response) => {
   });
 };
 
-const listExpenses = async (_req: Request, res: Response) => {
+const listExpenses = async (req: Request, res: Response) => {
+  const query = listExpensesQuerySchema.safeParse(req.query);
+  if (!query.success) {
+    const issue = query.error.issues[0];
+    throw new AppError(400, `Invalid expense filter (${issue.path.join(".")}): ${issue.message}`);
+  }
   const statusCode = 200;
-  const data = await listExpensesService();
+  const data = await listExpensesService(query.data);
   return res.json({
     data,
     message: "success",
