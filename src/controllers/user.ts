@@ -1,9 +1,11 @@
 import { Request, Response } from "express";
+import { signUpService } from "../services/user";
 
-const signUp = (req: Request, res: Response) => {
+const signUp = async(req: Request, res: Response) => {
+  const data = await signUpService(req.body)
   const statusCode = 201;
   res.json({
-    data: null,
+    data,
     message: "success",
     statusCode,
   });
