@@ -16,6 +16,10 @@ enum ExpenseCategory {
   SERVICES       @map("خدمات")
   OTHER          @map("متفرقه")
 }
+enum UserRole{
+  USER
+  ADMIN
+}
 
 model Expense {
   id          Int             @id @default(autoincrement())
@@ -23,6 +27,20 @@ model Expense {
   description String
   category    ExpenseCategory
   date        DateTime        @db.Date
+  userId Int
+
+  user   User  @relation(fields: [userId],references: [id])
 
   @@map("expenses")
+}
+
+model User{
+  id  Int @id @default(autoincrement())
+  userName String @unique
+  password  String
+  role    UserRole  @default(USER)
+  created_at DateTime @default(now())
+  expenses Expense[]
+  
+  @@map("users")
 }
