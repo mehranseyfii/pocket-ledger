@@ -8,6 +8,7 @@ const strongPassword = password
   .regex(/\p{Lu}/u, 'Password must contain an uppercase letter')
   .regex(/\p{Ll}/u, 'Password must contain a lowercase letter')
   .regex(/\p{Nd}/u, 'Password must contain a digit')
+  .refine((value) => Buffer.byteLength(value, 'utf8') <= 72, 'Password must be at most 72 UTF-8 bytes');
 
 export const createUserSchema = z.strictObject({
   username,
