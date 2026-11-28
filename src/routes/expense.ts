@@ -1,22 +1,23 @@
-import { Router } from 'express';
+import { Router } from "express";
 import {
   createExpense,
   deleteExpense,
   getExpenseById,
   listExpenses,
   updateExpense,
-} from '../controllers/expense';
-import { validateBody } from '../middleware/validate-body';
-import { createExpenseSchema, updateExpenseSchema } from '../validation/expense';
+} from "../controllers/expense";
+import { validateBody } from "../middleware/validate-body";
+import { createExpenseSchema, updateExpenseSchema } from "../validation/expense";
+import { auth } from "../middleware/auth";
 
 // path/api/expense/x
 
 const router = Router();
 
-router.post('/', validateBody(createExpenseSchema), createExpense);
-router.get('/', listExpenses);
-router.get('/:id', getExpenseById);
-router.patch('/:id', validateBody(updateExpenseSchema), updateExpense);
-router.delete('/:id', deleteExpense);
+router.post("/", auth, validateBody(createExpenseSchema), createExpense);
+router.get("/", auth, listExpenses);
+router.get("/:id", auth, getExpenseById);
+router.patch("/:id", auth, validateBody(updateExpenseSchema), updateExpense);
+router.delete("/:id", auth, deleteExpense);
 
 export default router;

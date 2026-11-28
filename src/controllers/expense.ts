@@ -21,7 +21,7 @@ function parseExpenseId(value: unknown): number {
 }
 
 const createExpense = async (req: Request, res: Response) => {
-  const data = await createExpenseService(req.body);
+  const data = await createExpenseService(req.body, res.locals.userId);
   const statusCode = 201;
   return res.status(statusCode).json({
     data,
@@ -37,7 +37,7 @@ const listExpenses = async (req: Request, res: Response) => {
     throw new AppError(400, `Invalid expense filter (${issue.path.join(".")}): ${issue.message}`);
   }
   const statusCode = 200;
-  const data = await listExpensesService(query.data);
+  const data = await listExpensesService(res.locals.userId, query.data);
   return res.json({
     data,
     message: "success",
@@ -46,7 +46,7 @@ const listExpenses = async (req: Request, res: Response) => {
 };
 
 const getExpenseById = async (req: Request, res: Response) => {
-  const data = await getExpenseByIdService(parseExpenseId(req.params.id));
+  const data = await getExpenseByIdService(parseExpenseId(req.params.id), res.locals.userId);
   const statusCode = 200;
   return res.json({
     data,
@@ -56,7 +56,7 @@ const getExpenseById = async (req: Request, res: Response) => {
 };
 
 const updateExpense = async (req: Request, res: Response) => {
-  await updateExpenseService(parseExpenseId(req.params.id), req.body);
+  await updateExpenseService(parseExpenseId(req.params.id), req.body, res.locals.userId);
   const statusCode = 200;
   return res.json({
     data: null,
@@ -66,7 +66,7 @@ const updateExpense = async (req: Request, res: Response) => {
 };
 
 const deleteExpense = async (req: Request, res: Response) => {
-  await deleteExpenseService(parseExpenseId(req.params.id));
+  await deleteExpenseService(parseExpenseId(req.params.id), res.locals.userId);
   const statusCode = 200;
   return res.json({
     data: null,

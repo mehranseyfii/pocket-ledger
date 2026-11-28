@@ -21,7 +21,11 @@ async function logInService(data: CreateUserInput) {
 }
 
 function profileService(id: number) {
-  return getPrisma().user.findUniqueOrThrow({ where: { id }, omit: { password: true } });
+  return getPrisma().user.findUniqueOrThrow({
+    where: { id },
+    omit: { password: true },
+    include: { expenses: { orderBy: { date: "asc" } } },
+  });
 }
 
 export { signUpService, logInService, profileService };

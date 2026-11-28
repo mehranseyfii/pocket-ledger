@@ -1,13 +1,18 @@
 import { getPrisma } from "../lib/prisma";
-import type { CreateExpenseInput, ListExpensesQuery, UpdateExpenseInput } from "../validation/expense";
+import type {
+  CreateExpenseInput,
+  ListExpensesQuery,
+  UpdateExpenseInput,
+} from "../validation/expense";
 
-function createExpenseService(data: CreateExpenseInput) {
-  return getPrisma().expense.create({ data });
+function createExpenseService(data: CreateExpenseInput, userId: number) {
+  return getPrisma().expense.create({ data: { ...data, user: { connect: { id: userId } } } });
 }
 
-function listExpensesService({ category, date, from, to }: ListExpensesQuery = {}) {
+function listExpensesService(userId: number, { category, date, from, to }: ListExpensesQuery = {}) {
   return getPrisma().expense.findMany({
     where: {
+      userId,
       category,
       date: date || from || to ? { equals: date, gte: from, lte: to } : undefined,
     },
@@ -15,16 +20,22 @@ function listExpensesService({ category, date, from, to }: ListExpensesQuery = {
   });
 }
 
-function getExpenseByIdService(id: number) {
-  return getPrisma().expense.findUniqueOrThrow({ where: { id } });
+function getExpenseByIdService(id: number, userId: number) {
+  return getPrisma().expense.findUniqueOrThrow({ where: { id, userId } });
 }
 
-function updateExpenseService(id: number, data: UpdateExpenseInput) {
-  return getPrisma().expense.update({ where: { id }, data });
+function updateExpenseService(id: number, data: UpdateExpenseInput, userId: number) {
+  return getPrisma().expense.update({ where: { id, userId }, data });
 }
 
-function deleteExpenseService(id: number) {
-  return getPrisma().expense.delete({ where: { id } });
+function deleteExpenseService(id: number, userId: number) {
+  return getPrisma().expense.delete({ where: { id, userId } });
 }
 
-export { createExpenseService, listExpensesService, getExpenseByIdService, updateExpenseService, deleteExpenseService };
+export {
+  createExpenseService,
+  listExpensesService,
+  getExpenseByIdService,
+  updateExpenseService,
+  deleteExpenseService,
+};
