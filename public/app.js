@@ -19,7 +19,7 @@ themeButton.onclick = () => {
 const categories = {
   FOOD: ["خوراک", "#dfb4ff"],
   SHOPPING: ["خرید", "#9ab9fe"],
-  TRANSPORTATION: ["حمل و نقل", "#83d9cd"],
+  TRANSPORTATION: ["حمل‌ونقل", "#83d9cd"],
   SERVICES: ["خدمات", "#f7c68d"],
   OTHER: ["متفرقه", "#d8a1b6"],
 };
@@ -302,7 +302,7 @@ entry.onsubmit = async (event) => {
   data.amount = Number(data.amount);
   data.description = data.description.trim();
   if (data.description.length < 5) {
-    $("entry-error").textContent = "توضیحات باید حداقل پنج نویسه باشد.";
+    $("entry-error").textContent = "توضیحات باید دست‌کم پنج نویسه داشته باشد.";
     return;
   }
   const save = entry.querySelector("[type=submit]");

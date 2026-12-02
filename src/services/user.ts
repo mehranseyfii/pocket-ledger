@@ -13,11 +13,11 @@ async function signUpService(data: CreateUserInput) {
 }
 
 async function logInService(data: CreateUserInput) {
-  const existUser = await getPrisma().user.findUnique({ where: { userName: data.username } });
-  if (!existUser || !(await compare(data.password, existUser.password))) {
-    throw new AppError(401, "username or password is incorrect");
+  const user = await getPrisma().user.findUnique({ where: { userName: data.username } });
+  if (!user || !(await compare(data.password, user.password))) {
+    throw new AppError(401, "Username or password is incorrect");
   }
-  return generateAccessToken(existUser.id);
+  return generateAccessToken(user.id);
 }
 
 function profileService(id: number) {

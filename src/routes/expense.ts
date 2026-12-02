@@ -10,7 +10,7 @@ import { validateBody } from "../middleware/validate-body";
 import { createExpenseSchema, updateExpenseSchema } from "../validation/expense";
 import { auth } from "../middleware/auth";
 
-// path/api/expense/x
+// Mounted at /api/expense.
 
 const router = Router();
 
