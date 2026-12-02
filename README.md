@@ -1,38 +1,78 @@
-# Pocket Ledger
+<div dir="rtl">
 
-Express and TypeScript starter.
+# دفتر هزینه‌ها | Pocket Ledger
 
-## Development
+دفتر هزینه‌ها (Pocket Ledger) یک برنامهٔ تحت وب فارسی برای ثبت و پیگیری مخارج روزانه است. هر کاربر دفتر هزینهٔ خودش را دارد. مثلاً می‌تواند هزینه‌های «خوراک» آبان را فیلتر کند و جمع آن‌ها را به تومان ببیند، یا با انتخاب همهٔ دسته‌ها ببیند در همان ماه بیشترین هزینه‌اش مربوط به کدام دسته بوده است.
+
+## امکانات
+
+- **مدیریت هزینه‌ها** — ثبت، ویرایش و حذف هزینه با مبلغ به تومان، تاریخ شمسی، توضیحات و یکی از پنج دستهٔ خوراک، خرید، حمل‌ونقل، خدمات و متفرقه.
+- **فیلتر و گزارش** — جست‌وجوی هزینه‌ها بر اساس دسته‌بندی و بازهٔ تاریخ. جمع مبلغ، تعداد هزینه‌ها و سهم هر دسته با فیلتر انتخاب‌شده به‌روز می‌شوند.
+- **حساب شخصی** — ثبت‌نام، ورود و خروج. سرور دسترسی به هر هزینه را بر اساس مالک آن بررسی می‌کند.
+- **رابط فارسی** — چیدمان راست‌چین برای موبایل و دسکتاپ، انتخاب تاریخ شمسی و حالت روز و شب.
+
+## فناوری‌ها
+
+رابط کاربری با HTML، CSS و JavaScript نوشته شده و از همان سرور Express ارائه می‌شود. بک‌اند با TypeScript پیاده‌سازی شده و داده‌ها را با Prisma در PostgreSQL ذخیره می‌کند. Zod ورودی‌های API را اعتبارسنجی می‌کند، bcrypt برای هش کردن رمز عبور و JWT برای احراز هویت درخواست‌ها استفاده می‌شود.
+
+## راه‌اندازی محلی
+
+برای اجرای پروژه به **Node.js 24**، **npm** و یک **PostgreSQL** در حال اجرا نیاز دارید. ابتدا یک دیتابیس خالی به نام `pocket_ledger` بسازید و به کاربر اتصال اجازهٔ ساخت جدول در آن بدهید. پس از کلون یا دانلود مخزن، ترمینال را در پوشهٔ حاوی `package.json` باز کنید.
+
+**۱. وابستگی‌ها را نصب کنید.**
+
+<div dir="ltr">
 
 ```sh
 npm ci
+```
+
+</div>
+
+**۲. تنظیمات محلی را وارد کنید.** در ریشهٔ پروژه، کنار `package.json`، فایلی به نام `.env` با محتوای زیر بسازید. به‌جای `USER` و `PASSWORD` مشخصات اتصال PostgreSQL خودتان را بنویسید.
+
+<div dir="ltr">
+
+```dotenv
+DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/pocket_ledger?schema=public"
+JWT_ACCESS_SECRET="REPLACE_WITH_GENERATED_SECRET"
+```
+
+</div>
+
+برای ساخت کلید تصادفی، دستور زیر را اجرا کنید و خروجی آن را جایگزین `REPLACE_WITH_GENERATED_SECRET` کنید. فایل `.env` حاوی اطلاعات خصوصی است و در `.gitignore` قرار دارد.
+
+<div dir="ltr">
+
+```sh
+node -e "console.log(require('node:crypto').randomBytes(64).toString('hex'))"
+```
+
+</div>
+
+**۳. کلاینت Prisma و جدول‌ها را بسازید، سپس سرور را اجرا کنید.**
+
+<div dir="ltr">
+
+```sh
+npx prisma generate
+npx prisma migrate deploy
 npm run dev
 ```
 
-The development server reloads when source files change. It listens on
-port 3000 by default. Set the `PORT` environment variable to override it.
-`GET /health` returns `{"status":"ok"}`.
+</div>
 
-- `src/server.ts` starts the HTTP server.
-- `src/app.ts` configures the Express app.
-- `src/routes/` contains route handlers.
+[برنامه را در مرورگر باز کنید](http://localhost:3000)، «ساخت حساب جدید» را بزنید و پس از ثبت‌نام وارد شوید. با دکمهٔ «ثبت هزینه» اولین هزینه را اضافه کنید تا جمع مبلغ و سهم دسته‌ها را در داشبورد ببینید.
 
-Run `npm run typecheck` to check types. For production, run `npm run build`
-and then `npm start`.
+برای اجراهای بعدی در حالت توسعه، `npm run dev` کافی است. برای اجرای نسخهٔ کامپایل‌شده، پس از انجام تنظیمات بالا دستورهای زیر را اجرا کنید.
 
-## PostgreSQL and Prisma
+<div dir="ltr">
 
-Set `DATABASE_URL` in your local `.env` using the format below.
-
-```dotenv
-DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public"
+```sh
+npm run build
+npm start
 ```
 
-Define models in `prisma/schema.prisma` and call `getPrisma()` from
-`src/lib/prisma.ts` where the application needs database access.
-At startup, the server runs `SELECT 1` and only starts listening after
-the database responds. This check does not require any tables.
+</div>
 
-After adding or changing a model, run `npx prisma migrate dev --name <name>`
-against your development database. Development and build scripts generate
-Prisma Client automatically. To generate it on demand, run `npm run db:generate`.
+</div>
